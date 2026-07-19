@@ -19,6 +19,12 @@ from .diffusion import (
     center_of_mass,
     second_moment,
 )
+from .grayscott import (
+    GrayScott,
+    gray_scott_rhs,
+    gray_scott_step,
+    seed_state,
+)
 from .presets import PRESETS, Preset, get_preset, preset_names
 
 __version__ = "0.1.0"
@@ -36,6 +42,11 @@ __all__ = [
     "gaussian_reference",
     "center_of_mass",
     "second_moment",
+    # gray-scott
+    "GrayScott",
+    "gray_scott_rhs",
+    "gray_scott_step",
+    "seed_state",
     # presets
     "PRESETS",
     "Preset",
