@@ -19,6 +19,7 @@ from .diffusion import (
     center_of_mass,
     second_moment,
 )
+from .presets import PRESETS, Preset, get_preset, preset_names
 
 __version__ = "0.1.0"
 
@@ -35,4 +36,9 @@ __all__ = [
     "gaussian_reference",
     "center_of_mass",
     "second_moment",
+    # presets
+    "PRESETS",
+    "Preset",
+    "get_preset",
+    "preset_names",
 ]
