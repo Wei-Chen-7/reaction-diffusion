@@ -133,8 +133,10 @@ The initial condition is `u = 1, v = 0` everywhere with a small central square
 switched to `u = 0.5, v = 0.25` plus a little seeded noise to break symmetry.
 Everything uses `Δx = 1`, `Δt = 1`, giving diffusion numbers `0.16` and `0.08`,
 both comfortably under the `1/4` stability bound. That bound is for pure
-diffusion; the reaction terms use up part of the margin, so stay well below it:
-`stripes` runs fine at `Du Δt / Δx² = 0.20` but blows up at `0.24`.
+diffusion; the reaction terms use up part of the margin, and more of it as `Δt`
+grows. With `Du`, `Dv` and `Δx` at their defaults and only `Δt` raised, `stripes`
+runs fine at `Du Δt / Δx² = 0.20` (`Δt = 1.25`) but blows up at `0.24`
+(`Δt = 1.5`).
 
 ### Presets
 
