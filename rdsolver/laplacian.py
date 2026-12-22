@@ -31,7 +31,8 @@ def laplacian(f: np.ndarray, dx: float = 1.0) -> np.ndarray:
     Parameters
     ----------
     f : numpy.ndarray
-        2-D array of field values on a uniform grid.
+        2-D array of field values on a uniform grid. Integer and boolean
+        input is converted to float first, so narrow types cannot overflow.
     dx : float, optional
         Grid spacing (assumed equal in both directions). Default ``1.0``.
 
@@ -53,6 +54,10 @@ def laplacian(f: np.ndarray, dx: float = 1.0) -> np.ndarray:
       what makes the diffusive spreading law ``<r^2>(t) = <r^2>(0) + 4 D t``
       hold to machine precision away from the boundary.
     """
+    f = np.asanyarray(f)
+    if f.dtype.kind in "biu":
+        # Summing neighbours in e.g. uint8 or bool would silently wrap around.
+        f = f.astype(float)
     return (
         np.roll(f, 1, axis=0)
         + np.roll(f, -1, axis=0)

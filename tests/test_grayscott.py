@@ -112,3 +112,9 @@ def test_seed_state_is_deterministic():
     a = seed_state(32, seed=7)
     b = seed_state(32, seed=7)
     assert np.array_equal(a[0], b[0]) and np.array_equal(a[1], b[1])
+
+
+def test_seed_larger_than_grid_covers_whole_grid():
+    """An oversized seed fills the grid instead of wrapping into a corner."""
+    u, v = seed_state(16, seed_size=20, noise=0.0)
+    assert np.all(u == 0.5) and np.all(v == 0.25)

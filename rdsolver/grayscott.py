@@ -11,10 +11,11 @@ grid used by the diffusion core:
 
 ``u`` is fed in at rate ``F`` (toward the ``u = 1`` state) and ``v`` is removed
 at rate ``F + k``. The nonlinear term ``u v^2`` converts ``u`` into ``v``: one
-``v`` plus two more ``v`` (autocatalysis). For suitable ``(F, k)`` the uniform
-"trivial" state ``u = 1, v = 0`` is unstable to perturbations of a preferred
-wavelength -- a Turing instability -- and the system settles into stationary or
-slowly evolving spatial patterns (spots, stripes, self-replicating spots, ...).
+``v`` plus two more ``v`` (autocatalysis). The uniform "trivial" state
+``u = 1, v = 0`` is linearly stable, so weak noise decays; but for suitable
+``(F, k)`` a large enough local seed takes over, and the system settles into
+stationary or slowly evolving spatial patterns (spots, stripes,
+self-replicating spots, ...).
 
 Everything here is vectorized NumPy operating on the whole grid at once; the
 integrator is the same explicit forward-Euler scheme validated for pure
@@ -70,10 +71,11 @@ def seed_state(n: int, seed_size: int = 20, noise: float = 0.02, seed: int = 0):
     n : int
         Grid size (``n`` x ``n``).
     seed_size : int, optional
-        Side length in cells of the central seeded square. Default ``20``.
+        Side length in cells of the central seeded square. Default ``20``. A
+        square larger than the grid covers the whole grid.
     noise : float, optional
-        Amplitude of the uniform multiplicative-scale noise added to both
-        fields. Default ``0.02``.
+        Standard deviation of the Gaussian noise added to both fields, which
+        are then clipped to ``[0, 1]``. Default ``0.02``.
     seed : int, optional
         Seed for the deterministic RNG so patterns reproduce exactly.
 
@@ -88,6 +90,7 @@ def seed_state(n: int, seed_size: int = 20, noise: float = 0.02, seed: int = 0):
 
     lo = n // 2 - seed_size // 2
     hi = lo + seed_size
+    lo = max(lo, 0)  # a negative start would index from the far edge
     u[lo:hi, lo:hi] = 0.5
     v[lo:hi, lo:hi] = 0.25
 

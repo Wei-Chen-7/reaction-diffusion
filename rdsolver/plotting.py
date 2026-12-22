@@ -103,7 +103,7 @@ def save_montage(
     fig, axes = plt.subplots(nrows, ncols, figsize=(3.2 * ncols, 3.4 * nrows))
     axes = np.atleast_1d(axes).ravel()
 
-    for ax, field, title in zip(axes, fields, titles):
+    for ax, field, title in zip(axes[:n], fields, titles, strict=True):
         ax.imshow(field, cmap=cmap, interpolation="nearest", origin="lower")
         ax.set_title(title, fontsize=11)
         ax.set_xticks([])

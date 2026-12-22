@@ -63,3 +63,10 @@ def test_laplacian_second_order_convergence():
     # Each halving of dx should quarter the error.
     ratios = errors[:-1] / errors[1:]
     assert np.all(ratios > 3.8)
+
+
+@pytest.mark.parametrize("dtype", [np.uint8, np.int8, bool])
+def test_laplacian_of_integer_field_does_not_overflow(dtype):
+    """Integer and boolean fields give the same result as their float copy."""
+    f = np.random.default_rng(0).integers(0, 256, (6, 8)).astype(dtype)
+    assert np.array_equal(laplacian(f), laplacian(f.astype(float)))

@@ -121,18 +121,20 @@ $$\frac{\partial v}{\partial t} = D_v \nabla^2 v + u v^2 - (F + k)\,v$$
 `u` is fed in at rate `F` toward the state `u = 1`; `v` is removed at rate
 `F + k`. The nonlinear term `u v²` is autocatalytic — `v` converts `u` into more
 `v` — and it is what lets a tiny seed take over. The uniform state `u = 1, v = 0`
-is an exact steady state (the tests check `rhs == 0` there); for the right
-`(F, k)` it is *unstable* to perturbations of a preferred wavelength, so the
-system leaves it and settles into stationary or slowly evolving patterns. This
-is a **Turing instability**: diffusion, usually a smoothing force, destabilizes
-the uniform state because the two species diffuse at different rates
-(`Du = 0.16`, `Dv = 0.08` here — the activator `v` diffuses slower than the
-substrate `u`).
+is an exact steady state (the tests check `rhs == 0` there), and it is linearly
+*stable*: near it `v` simply decays at rate `F + k`, so weak noise alone dies
+out. Patterns need a finite seed, strong enough for `u v²` to outrun that decay;
+for the right `(F, k)` the seed then spreads and settles into stationary or
+slowly evolving **Turing-type patterns**. Their structure relies on the two
+species diffusing at different rates (`Du = 0.16`, `Dv = 0.08` here — the
+activator `v` diffuses slower than the substrate `u`).
 
 The initial condition is `u = 1, v = 0` everywhere with a small central square
 switched to `u = 0.5, v = 0.25` plus a little seeded noise to break symmetry.
 Everything uses `Δx = 1`, `Δt = 1`, giving diffusion numbers `0.16` and `0.08`,
-both comfortably under the `1/4` stability bound.
+both comfortably under the `1/4` stability bound. That bound is for pure
+diffusion; the reaction terms use up part of the margin, so stay well below it:
+`stripes` runs fine at `Du Δt / Δx² = 0.20` but blows up at `0.24`.
 
 ### Presets
 
@@ -171,7 +173,7 @@ central seed.*
 python -m pytest -q
 ```
 
-23 tests, dominated by the exact pure-diffusion checks (mass, spreading,
+27 tests, dominated by the exact pure-diffusion checks (mass, spreading,
 Laplacian order, stability) plus the robust Gray-Scott pattern-emergence and
 preset-distinguishability checks. Everything runs on small grids in a few
 seconds; the longer, prettier runs live in `examples/`. All randomness uses a
